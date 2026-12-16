@@ -255,6 +255,10 @@ ul{margin:0;padding:0;list-style:none}
 .campo > span{display:block;font-size:.85rem;font-weight:600;margin-bottom:.4rem}
 .campo select,.campo input,.campo textarea{width:100%;font:inherit;font-size:1rem;padding:.75rem .9rem;border-radius:12px;border:1px solid var(--linea);background:#fff;color:var(--marron)}
 .campo textarea{min-height:4.5rem;resize:vertical}
+.campo input[type=date]{min-height:3rem;-webkit-appearance:none;appearance:none;text-align:left}
+.edad-calc{display:block;margin-top:.4rem;font-size:.85rem;font-weight:600;color:var(--verde)}
+.edad-calc:empty{display:none}
+.nota-fecha{font-size:.8rem;opacity:.75;margin:-.6rem 0 1rem}
 .campo select:focus,.campo input:focus,.campo textarea:focus{outline:2px solid var(--verde);outline-offset:1px}
 .chips{display:grid;gap:.45rem}
 .chips label{display:flex;align-items:center;gap:.6rem;padding:.7rem .85rem;border:1px solid var(--linea);border-radius:12px;background:#fff;font-size:.93rem;cursor:pointer}
@@ -464,7 +468,7 @@ ul{margin:0;padding:0;list-style:none}
     <span class="eyebrow">Cómo empezar</span>
     <h2 class="h2">Es más simple de lo que parece.</h2>
     <div class="pasos">
-      <div class="paso-c"><div><h3>Contanos de tu familia</h3><p>4 preguntas: edad, zona y horario. Te lleva un minuto.</p></div></div>
+      <div class="paso-c"><div><h3>Contanos de tu familia</h3><p>4 preguntas: fecha de nacimiento, zona y horario. Te lleva un minuto.</p></div></div>
       <div class="paso-c"><div><h3>Hablamos por WhatsApp</h3><p>Te contamos cómo trabajamos, te pasamos los valores y coordinamos una visita.</p></div></div>
       <div class="paso-c"><div><h3>Vení a conocer el jardín</h3><p>Recorrés las salas, conocés a Moni y a las seños, y preguntás todo lo que quieras.</p></div></div>
       <div class="paso-c destacado"><div><h3>Semana de adaptación sin cargo</h3><p>Si querés empezar, tu hijo conoce el espacio y a sus seños a su ritmo.</p></div></div>
@@ -518,16 +522,11 @@ ul{margin:0;padding:0;list-style:none}
     <fieldset class="paso" data-paso="1" style="border:0;padding:0;margin:0">
       <h2 id="cal-titulo">Contanos de tu familia</h2>
       <p class="sub">Así te pasamos la información que te sirve.</p>
-      <label class="campo"><span>¿Qué edad tiene tu hijo o hija?</span>
-        <select name="edad_nino" required>
-          <option value="">Elegí una opción</option>
-          <option value="por nacer">Todavía no nació / menos de 45 días</option>
-          <option value="45 días a 7 meses">45 días a 7 meses</option>
-          <option value="8 meses a 1 año">8 meses a 1 año</option>
-          <option value="1 a 2 años">1 a 2 años</option>
-          <option value="2 a 3 años">2 a 3 años</option>
-          <option value="3 a 4 años">3 a 4 años</option>        </select>
+      <label class="campo"><span>¿Cuándo nació tu hijo o hija?</span>
+        <input type="date" name="fecha_nacimiento" required>
+        <small class="edad-calc" aria-live="polite"></small>
       </label>
+      <p class="nota-fecha">Si todavía no nació, poné la fecha probable de parto.</p>
       <div class="campo"><span>¿Dónde viven o trabajan?</span>
         <div class="chips">
           <label><input type="radio" name="zona" value="Villa Urquiza" required> Villa Urquiza</label>
@@ -651,7 +650,39 @@ new IntersectionObserver(function(e){ barra.classList.toggle('ver', !e[0].isInte
    CONFIGURACIÓN DEL CALIFICADOR
    ===================================================================== */
 var WA_NUMERO = '5491165363625'; /* WhatsApp Business del jardín (11 6536-3625), formato 549 + área + número, sin + ni espacios */
-var CORTA_EDAD = []; /* el jardín trabaja hasta 4 años: el formulario no ofrece edades mayores */
+var CORTA_EDAD = []; /* [CONFIRMAR con Moni: ¿"4 años o más" se corta? Por ahora pasa y le llega con la fecha] */
+
+/* Fecha de nacimiento → edad exacta (para Moni) + rango (para el panel y la segmentación).
+   Moni usa la fecha para ver la sala que corresponde (nacidos antes o después de julio). */
+var fechaInput = document.querySelector('input[name="fecha_nacimiento"]');
+(function(){
+  function iso(d){ return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  var h = new Date();
+  fechaInput.max = iso(new Date(h.getFullYear(), h.getMonth() + 10, h.getDate()));
+  fechaInput.min = iso(new Date(h.getFullYear() - 7, h.getMonth(), h.getDate()));
+})();
+function leerFecha(v){ var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; }
+function fechaTexto(d){ return ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2) + '/' + d.getFullYear(); }
+function calcularEdad(v){
+  var n = leerFecha(v); if (!n) return null;
+  var h = new Date(); h = new Date(h.getFullYear(), h.getMonth(), h.getDate());
+  var dias = Math.round((h - n) / 864e5);
+  if (dias < 0) return { rango: 'por nacer', exacta: 'por nacer', fecha: fechaTexto(n), dias: dias };
+  var meses = (h.getFullYear() - n.getFullYear()) * 12 + (h.getMonth() - n.getMonth()) - (h.getDate() < n.getDate() ? 1 : 0);
+  var anios = Math.floor(meses / 12), resto = meses % 12, exacta;
+  if (meses < 1) exacta = dias + (dias === 1 ? ' día' : ' días');
+  else if (anios < 1) exacta = meses + (meses === 1 ? ' mes' : ' meses');
+  else exacta = anios + (anios === 1 ? ' año' : ' años') + (resto ? ' y ' + resto + (resto === 1 ? ' mes' : ' meses') : '');
+  var rango = dias < 45 ? 'por nacer' : meses < 8 ? '45 días a 7 meses' : meses < 12 ? '8 meses a 1 año' : meses < 24 ? '1 a 2 años' : meses < 36 ? '2 a 3 años' : meses < 48 ? '3 a 4 años' : '4 años o más';
+  return { rango: rango, exacta: exacta, fecha: fechaTexto(n), dias: dias };
+}
+function mostrarEdad(){
+  var e = calcularEdad(fechaInput.value), out = document.querySelector('.edad-calc');
+  if (e) document.querySelector('[data-paso="1"] .cal-error').textContent = '';
+  out.textContent = !e ? '' : e.dias < 0 ? 'Todavía no nació' : (e.dias > 7 * 366 ? '' : 'Tiene ' + e.exacta);
+}
+fechaInput.addEventListener('input', mostrarEdad);
+fechaInput.addEventListener('change', mostrarEdad);
 var BEBES = ['por nacer','45 días a 7 meses','8 meses a 1 año','1 a 2 años']; /* [CONFIRMAR: ¿1 a 2 años va con bebés?] */
 var CORTA_ZONA = ['Provincia de Buenos Aires']; /* [CONFIRMAR con Moni] */
 var CORTA_HORARIO = ['fuera de 7:30 a 17:55'];
@@ -731,7 +762,7 @@ form.addEventListener('change', function(){ if (!iniciado) { iniciado = true; ev
 function valor(n){ var el = form.elements[n]; return el ? (el.value || '').trim() : ''; }
 function validar(n){
   var p = form.querySelector('[data-paso="' + n + '"]'), err = p.querySelector('.cal-error'), msg = '';
-  if (n === 1) { if (!valor('edad_nino')) msg = 'Elegí la edad.'; else if (!valor('zona')) msg = 'Elegí dónde viven o trabajan.'; else if (valor('zona') === 'barrio vecino' && !valor('barrio_vecino')) msg = 'Elegí el barrio.'; else if (valor('zona') === 'otro barrio de CABA' && !valor('barrio_otro')) msg = 'Contanos en qué barrio.'; }
+  if (n === 1) { var ed = calcularEdad(valor('fecha_nacimiento')); if (!ed) msg = 'Poné la fecha de nacimiento.'; else if (ed.dias < -300 || ed.dias > 7 * 366) msg = 'Revisá la fecha de nacimiento.'; else if (!valor('zona')) msg = 'Elegí dónde viven o trabajan.'; else if (valor('zona') === 'barrio vecino' && !valor('barrio_vecino')) msg = 'Elegí el barrio.'; else if (valor('zona') === 'otro barrio de CABA' && !valor('barrio_otro')) msg = 'Contanos en qué barrio.'; }
   if (n === 2) { if (!valor('horario_necesario')) msg = 'Elegí cuántas horas.'; else if (!valor('inicio')) msg = 'Elegí cuándo empezaría.'; }
   if (n === 3) { if (!valor('nombre')) msg = 'Escribí tu nombre.'; else if (valor('telefono').replace(/\D/g, '').length < 8) msg = 'Revisá tu número de WhatsApp.'; }
   err.textContent = msg; return !msg;
@@ -739,11 +770,12 @@ function validar(n){
 form.querySelectorAll('[data-sig]').forEach(function(b){ b.addEventListener('click', function(){ if (validar(paso)) mostrarPaso(paso + 1); }); });
 form.querySelectorAll('[data-ant]').forEach(function(b){ b.addEventListener('click', function(){ mostrarPaso(paso - 1); }); });
 
+function rangoEdad(){ var e = calcularEdad(valor('fecha_nacimiento')); return e ? e.rango : ''; }
 function calcularMotivo(){
-  if (CORTA_EDAD.indexOf(valor('edad_nino')) > -1) return 'edad fuera de rango';
+  if (CORTA_EDAD.indexOf(rangoEdad()) > -1) return 'edad fuera de rango';
   if (CORTA_ZONA.indexOf(valor('zona')) > -1) return 'otra zona';
   if (CORTA_HORARIO.indexOf(valor('horario_necesario')) > -1) return 'horario fuera de rango';
-  if (valor('inicio') === 'solo averiguando' || valor('edad_nino') === 'por nacer') return 'solo averiguando';
+  if (valor('inicio') === 'solo averiguando' || rangoEdad() === 'por nacer') return 'solo averiguando';
   return 'calificado';
 }
 
@@ -751,9 +783,11 @@ form.addEventListener('submit', function(e){
   e.preventDefault();
   if (!validar(3)) return;
   var motivo = calcularMotivo();
+  var edad = calcularEdad(valor('fecha_nacimiento'));
   var lead = {
-    nombre: valor('nombre'), telefono: valor('telefono'), edad_nino: valor('edad_nino'),
-    segmento: BEBES.indexOf(valor('edad_nino')) > -1 ? 'bebes' : 'grandes',
+    nombre: valor('nombre'), telefono: valor('telefono'), edad_nino: edad.rango,
+    fecha_nacimiento: valor('fecha_nacimiento'), edad_exacta: edad.exacta,
+    segmento: BEBES.indexOf(edad.rango) > -1 ? 'bebes' : 'grandes',
     zona: valor('zona'), barrio: barrioElegido(), horario_necesario: valor('horario_necesario'), inicio: valor('inicio'),
     consulta: valor('consulta'), motivo: motivo, cta: origen,
     utm_source: ATRIB.utm_source, utm_campaign: ATRIB.utm_campaign, utm_adset: ATRIB.utm_adset, utm_ad: ATRIB.utm_ad,
@@ -774,7 +808,9 @@ form.addEventListener('submit', function(e){
     return;
   }
   evento('Lead', { content_name: origen, segmento: lead.segmento }, lead.event_id);
-  var texto = 'Hola, soy ' + lead.nombre + '. Quiero información del Jardín de Moni para mi hijo/a de ' + lead.edad_nino +
+  var paraQuien = edad.dias < 0 ? 'para mi bebé, que nace el ' + edad.fecha
+    : 'para mi hijo/a, nacido/a el ' + edad.fecha + ' (' + edad.exacta + ')';
+  var texto = 'Hola, soy ' + lead.nombre + '. Quiero información del Jardín de Moni ' + paraQuien +
     '. Vivo o trabajo en ' + (lead.barrio || lead.zona) + '. Necesitaría ' + lead.horario_necesario + ' y empezaría ' + lead.inicio + '.' +
     (lead.consulta ? ' ' + lead.consulta : '');
   var ok = form.querySelector('[data-res="ok"]');
