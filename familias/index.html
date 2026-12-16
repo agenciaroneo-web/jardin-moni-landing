@@ -536,8 +536,15 @@ ul{margin:0;padding:0;list-style:none}
           <label><input type="radio" name="zona" value="Provincia de Buenos Aires"> Provincia de Buenos Aires</label>
         </div>
       </div>
-      <label class="campo" id="campo-barrio" hidden><span>¿En qué barrio?</span>
-        <input name="barrio" list="barrios" autocomplete="off" placeholder="Escribí el barrio">
+      <label class="campo" id="campo-vecino" hidden><span>¿Qué barrio?</span>
+        <select name="barrio_vecino">
+          <option value="">Elegí el barrio</option>
+          <option>Coghlan</option><option>Saavedra</option><option>Villa Pueyrredón</option><option>Belgrano</option>
+          <option>Villa Ortúzar</option><option>Parque Chas</option><option>Agronomía</option>
+        </select>
+      </label>
+      <label class="campo" id="campo-otro" hidden><span>¿En qué barrio?</span>
+        <input name="barrio_otro" list="barrios" autocomplete="off" placeholder="Escribí el barrio">
       </label>
       <datalist id="barrios">
         <option value="Coghlan"><option value="Saavedra"><option value="Villa Pueyrredón"><option value="Belgrano"><option value="Villa Ortúzar">
@@ -648,12 +655,16 @@ var CORTA_EDAD = []; /* el jardín trabaja hasta 4 años: el formulario no ofrec
 var BEBES = ['por nacer','45 días a 7 meses','8 meses a 1 año','1 a 2 años']; /* [CONFIRMAR: ¿1 a 2 años va con bebés?] */
 var CORTA_ZONA = ['Provincia de Buenos Aires']; /* [CONFIRMAR con Moni] */
 var CORTA_HORARIO = ['fuera de 7:30 a 17:55'];
-var PIDE_BARRIO = ['barrio vecino', 'otro barrio de CABA']; /* en estas opciones se pregunta el barrio exacto */
+/* Barrio exacto: vecino → se elige de una lista; otro barrio de CABA → se escribe. */
+var CAMPO_BARRIO = { 'barrio vecino': 'barrio_vecino', 'otro barrio de CABA': 'barrio_otro' };
+function barrioElegido(){ var c = CAMPO_BARRIO[valor('zona')]; return c ? valor(c) : (valor('zona') === 'Villa Urquiza' ? 'Villa Urquiza' : ''); }
 document.querySelectorAll('input[name="zona"]').forEach(function(r){
   r.addEventListener('change', function(){
-    var ver = PIDE_BARRIO.indexOf(r.value) > -1, campo = document.getElementById('campo-barrio');
-    campo.hidden = !ver;
-    if (ver) campo.querySelector('input').focus(); else campo.querySelector('input').value = '';
+    var vecino = document.getElementById('campo-vecino'), otro = document.getElementById('campo-otro');
+    vecino.hidden = r.value !== 'barrio vecino';
+    otro.hidden = r.value !== 'otro barrio de CABA';
+    if (vecino.hidden) form.elements.barrio_vecino.value = '';
+    if (otro.hidden) form.elements.barrio_otro.value = ''; else form.elements.barrio_otro.focus();
   });
 });
 var MENSAJES_NO = {
@@ -720,7 +731,7 @@ form.addEventListener('change', function(){ if (!iniciado) { iniciado = true; ev
 function valor(n){ var el = form.elements[n]; return el ? (el.value || '').trim() : ''; }
 function validar(n){
   var p = form.querySelector('[data-paso="' + n + '"]'), err = p.querySelector('.cal-error'), msg = '';
-  if (n === 1) { if (!valor('edad_nino')) msg = 'Elegí la edad.'; else if (!valor('zona')) msg = 'Elegí dónde viven o trabajan.'; else if (PIDE_BARRIO.indexOf(valor('zona')) > -1 && !valor('barrio')) msg = 'Contanos en qué barrio.'; }
+  if (n === 1) { if (!valor('edad_nino')) msg = 'Elegí la edad.'; else if (!valor('zona')) msg = 'Elegí dónde viven o trabajan.'; else if (valor('zona') === 'barrio vecino' && !valor('barrio_vecino')) msg = 'Elegí el barrio.'; else if (valor('zona') === 'otro barrio de CABA' && !valor('barrio_otro')) msg = 'Contanos en qué barrio.'; }
   if (n === 2) { if (!valor('horario_necesario')) msg = 'Elegí cuántas horas.'; else if (!valor('inicio')) msg = 'Elegí cuándo empezaría.'; }
   if (n === 3) { if (!valor('nombre')) msg = 'Escribí tu nombre.'; else if (valor('telefono').replace(/\D/g, '').length < 8) msg = 'Revisá tu número de WhatsApp.'; }
   err.textContent = msg; return !msg;
@@ -743,7 +754,7 @@ form.addEventListener('submit', function(e){
   var lead = {
     nombre: valor('nombre'), telefono: valor('telefono'), edad_nino: valor('edad_nino'),
     segmento: BEBES.indexOf(valor('edad_nino')) > -1 ? 'bebes' : 'grandes',
-    zona: valor('zona'), barrio: PIDE_BARRIO.indexOf(valor('zona')) > -1 ? valor('barrio') : (valor('zona') === 'Villa Urquiza' ? 'Villa Urquiza' : ''), horario_necesario: valor('horario_necesario'), inicio: valor('inicio'),
+    zona: valor('zona'), barrio: barrioElegido(), horario_necesario: valor('horario_necesario'), inicio: valor('inicio'),
     consulta: valor('consulta'), motivo: motivo, cta: origen,
     utm_source: ATRIB.utm_source, utm_campaign: ATRIB.utm_campaign, utm_adset: ATRIB.utm_adset, utm_ad: ATRIB.utm_ad,
     fbp: leerCookie('_fbp'), fbc: leerCookie('_fbc') || (qs.get('fbclid') ? 'fb.1.' + Date.now() + '.' + qs.get('fbclid') : ''),
