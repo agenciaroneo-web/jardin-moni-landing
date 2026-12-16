@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Jardín de Moni · Escuela infantil en Villa Urquiza</title>
+<meta name="description" content="Escuela infantil en Villa Urquiza desde 2004. De 45 días a 4 años, jornada de 3 a 10½ hs y semana de adaptación sin cargo.">
+<meta name="robots" content="noindex, nofollow"><!-- sacar al pasar a producción -->
+<meta property="og:title" content="El Jardín de Moni · Escuela infantil en Villa Urquiza">
+<meta property="og:description" content="Escuela infantil en Villa Urquiza desde 2004. De 45 días a 4 años, jornada de 3 a 10½ hs y semana de adaptación sin cargo.">
+<meta property="og:image" content="../img/sala-lila.jpg"><!-- al publicar: URL absoluta de la imagen -->
+<meta name="theme-color" content="#FFF9EA">
+<link rel="icon" href="../img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+/* =====================================================================
+   MEDICIÓN · lo único que hay que completar al publicar
+   ===================================================================== */
+var MEDICION = {
+  PIXEL_ID: '1245791654440085',   /* "El Jardín de Moni · Landing familias" (portfolio Casa Roneo, conectado a la cuenta del jardín) */
+  API: 'https://jardin-moni-panel.vercel.app/api'   /* [CONFIRMAR: URL del proyecto del panel en Vercel] */
+};
+if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) MEDICION.API = 'http://localhost:4322/api';
+
+/* Píxel de Meta (código oficial) */
+if (MEDICION.PIXEL_ID) {
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+  s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', MEDICION.PIXEL_ID);
+  fbq('track', 'PageView');
+}
+</script>
+<style>
+/* =====================================================================
+   PALETA DEL JARDÍN (de trabajo; confirmar contra el manual)
+   ===================================================================== */
+:root{
+  --crema:#FFF9EA;
+  --crema-2:#FDF1D6;
+  --amarillo:#FDC602;      /* del logo */
+  --amarillo-suave:#FFF0B8;
+  --rojo:#DA1E03;          /* casita del logo */
+  --naranja:#E87A3B;
+  --marron:#3D2B1F;
+  --marron-suave:#6B5444;
+  --marron-tenue:#9A8270;
+  --dorado:#C89B5A;
+  --verde:#5BBF6A;
+  --verde-cta:#2E8B45;     /* verde de botones (contraste AA con blanco) */
+  --verde-cta-hover:#25763A;
+  --linea:rgba(61,43,31,.12);
+  --blanco:#fff;
+  --fuente:"Poppins","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --radio:20px;
+  --ancho:1120px;
+  --margen:clamp(1.1rem,5vw,3.5rem);
+  --seccion:clamp(3rem,7vw,5.5rem);
+}
+
+/* ---------- base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;background:var(--crema);color:var(--marron);font-family:var(--fuente);font-size:1rem;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{margin:0;text-wrap:balance;line-height:1.12;letter-spacing:-.02em}
+p{margin:0;text-wrap:pretty}
+ul{margin:0;padding:0;list-style:none}
+.container{max-width:var(--ancho);margin:0 auto}
+.section{padding:var(--seccion) var(--margen)}
+.bg-2{background:var(--crema-2)}
+.bg-amarillo{background:var(--amarillo-suave)}
+.eyebrow{display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--naranja);margin-bottom:.8rem}
+.h1{font-size:clamp(2rem,5vw,3.4rem);font-weight:700}
+.h2{font-size:clamp(1.6rem,3.4vw,2.4rem);font-weight:700}
+.lead{color:var(--marron-suave);font-size:1.02rem;margin-top:.9rem;max-width:56ch}
+.resalte{background:linear-gradient(transparent 62%,var(--amarillo) 62%)}
+.falta{background:#fff1c2;color:#7a5200;font-size:.78em;font-weight:500;padding:.05rem .35rem;border-radius:4px}
+
+/* ---------- botones ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:3.1rem;padding:.8rem 1.4rem;border-radius:999px;font:inherit;font-size:.95rem;font-weight:600;text-decoration:none;cursor:pointer;border:0;transition:background-color .15s,transform .12s}
+.btn:active{transform:scale(.98)}
+.btn-verde{background:var(--verde-cta);color:#fff;box-shadow:0 6px 18px rgba(46,139,69,.28)}
+.btn-verde:hover{background:var(--verde-cta-hover)}
+.btn-borde{background:transparent;color:var(--marron);box-shadow:inset 0 0 0 1.5px var(--linea)}
+.btn-borde:hover{box-shadow:inset 0 0 0 1.5px var(--marron-tenue)}
+.btn svg{width:1.15rem;height:1.15rem;flex:none;fill:currentColor}
+.cta-fila{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;margin-top:1.8rem}
+.cta-fila small{font-size:.8rem;color:var(--marron-tenue)}
+@media (max-width:559px){.cta-fila .btn{width:100%}}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--crema) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--linea);padding:.55rem var(--margen)}
+.nav-inner{max-width:var(--ancho);margin:0 auto;display:flex;align-items:center;gap:1rem}
+.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-weight:700;font-size:1rem;letter-spacing:-.01em}
+.logo img{width:2.7rem;height:2.7rem}
+.nav-links{display:none;gap:1.5rem;margin-left:auto}
+.nav-links a{font-size:.82rem;font-weight:500;text-decoration:none;color:var(--marron-suave)}
+.nav-links a:hover{color:var(--marron)}
+.nav .btn{min-height:2.5rem;padding:.5rem 1.1rem;font-size:.85rem;margin-left:auto;box-shadow:none}
+@media (min-width:900px){.nav-links{display:flex}.nav .btn{margin-left:1rem}}
+
+/* ---------- videos (componente) ---------- */
+.vid{position:relative;border-radius:var(--radio);overflow:hidden;background:#000;aspect-ratio:9/16;box-shadow:0 18px 40px rgba(61,43,31,.18)}
+.vid video{width:100%;height:100%;object-fit:cover}
+.vid .play{position:absolute;inset:0;display:grid;place-items:center;border:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.55));cursor:pointer;color:#fff}
+.vid .play span{width:4.2rem;height:4.2rem;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.vid .play svg{width:1.7rem;height:1.7rem;fill:var(--rojo);margin-left:.2rem}
+.vid .sonido{position:absolute;right:.7rem;bottom:.7rem;border:0;border-radius:999px;background:rgba(255,255,255,.94);color:var(--marron);font:inherit;font-size:.8rem;font-weight:600;padding:.5rem .85rem;display:flex;gap:.4rem;align-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.vid .sonido svg{width:1rem;height:1rem;fill:currentColor}
+.vid .etiqueta{position:absolute;left:.7rem;top:.7rem;background:var(--amarillo);color:var(--marron);font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.28rem .65rem;border-radius:999px}
+.vid-cap{margin-top:.7rem;font-size:.88rem;color:var(--marron-suave)}
+.vid-cap b{color:var(--marron)}
+
+/* ---------- 1 · hero ---------- */
+.hero{padding:clamp(1.5rem,4vw,3.5rem) var(--margen) clamp(2.5rem,6vw,4.5rem);background:radial-gradient(circle at 85% 20%,var(--amarillo-suave),transparent 55%)}
+.hero-grid{display:grid;gap:2rem;align-items:center}
+.hero .lead{max-width:44ch}
+.hero-vid{max-width:17rem;width:100%;margin:0 auto}
+.chips-hero{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.3rem}
+.chips-hero span{font-size:.78rem;font-weight:500;background:var(--blanco);border:1px solid var(--linea);padding:.3rem .7rem;border-radius:999px}
+@media (min-width:900px){.hero-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:4rem}.hero-vid{max-width:none}.hero-vid .vid{height:min(74vh,620px);width:auto;max-width:100%;margin-left:auto}}
+
+/* ---------- 2 · banda ---------- */
+.banda{background:var(--marron);color:var(--crema);padding:1.4rem var(--margen)}
+.banda .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1.1rem 1rem}
+.stat b{display:block;font-size:1.55rem;line-height:1;font-weight:700;color:var(--amarillo)}
+.stat span{display:block;margin-top:.35rem;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+@media (min-width:720px){.banda .stats{grid-template-columns:repeat(4,1fr)}}
+
+/* ---------- 3 · preguntas que preocupan (pregunta + respuesta) ---------- */
+.qa{display:grid;gap:1rem;margin-top:2rem}
+.qa article{background:var(--blanco);border-radius:var(--radio);padding:1.4rem;border:1px solid var(--linea)}
+.qa .q{font-size:1.08rem;font-weight:700;display:flex;gap:.6rem;align-items:flex-start}
+.qa .q::before{content:"?";flex:none;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--amarillo);display:grid;place-items:center;font-size:.9rem}
+.qa .a{margin-top:.75rem;padding-top:.75rem;border-top:1px dashed var(--linea);font-size:.94rem;color:var(--marron-suave);display:flex;gap:.6rem}
+.qa .a::before{content:"";flex:none;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--verde) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E") center/1rem no-repeat}
+.qa .a b{color:var(--marron)}
+@media (min-width:860px){.qa{grid-template-columns:repeat(3,1fr)}}
+
+/* ---------- 4 · un día en el jardín ---------- */
+.dia-grid{display:grid;gap:2rem;align-items:center}
+.dia-vid{max-width:20rem;width:100%;margin:0 auto}
+.lista{margin-top:1.4rem;display:grid;gap:.85rem}
+.lista li{display:grid;grid-template-columns:2.4rem 1fr;gap:.8rem;align-items:start}
+.lista .ic{width:2.4rem;height:2.4rem;border-radius:12px;display:grid;place-items:center;font-size:1.15rem;background:var(--blanco);border:1px solid var(--linea)}
+.lista b{display:block;font-size:.98rem}
+.lista p{font-size:.9rem;color:var(--marron-suave)}
+.cr{display:inline-flex;align-items:center;gap:.3rem;background:#C8102E;color:#fff;font-size:.74rem;font-weight:700;padding:.12rem .55rem;border-radius:6px;vertical-align:1px}
+.etapas{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:1.5rem}
+.etapa{border-radius:16px;padding:1rem;background:var(--blanco);border:1px solid var(--linea)}
+.etapa .tag{display:inline-block;font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--verde);padding:.2rem .55rem;border-radius:999px;margin-bottom:.45rem}
+.etapa.grandes .tag{background:var(--dorado)}
+.etapa h3{font-size:.95rem}
+.etapa p{font-size:.82rem;color:var(--marron-suave);margin-top:.25rem}
+@media (max-width:420px){.etapas{grid-template-columns:1fr}}
+@media (min-width:900px){.dia-grid{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:4rem}.dia-vid{max-width:none}}
+
+/* ---------- 5 · por dentro: videos + fotos ---------- */
+.videos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:2rem}
+.fotos{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin-top:1.2rem}
+.fotos img{aspect-ratio:1/1;object-fit:cover;border-radius:14px;width:100%}
+.ig-link{display:inline-flex;align-items:center;gap:.4rem;margin-top:1.2rem;font-size:.88rem;font-weight:600;color:var(--marron);text-decoration:none;border-bottom:2px solid var(--amarillo)}
+@media (min-width:900px){.videos{grid-template-columns:repeat(2,minmax(0,17rem))}.porDentro{display:grid;grid-template-columns:auto 1fr;gap:3rem;align-items:start}.porDentro .fotos{grid-template-columns:repeat(2,1fr);margin-top:2rem}}
+
+/* ---------- 6 · familias: comentarios compactos ---------- */
+.fam-grid{display:grid;gap:2rem}
+.fam-vid{max-width:17rem;width:100%}
+.comentarios{display:grid;gap:.55rem}
+.com{display:grid;grid-template-columns:2.2rem 1fr;gap:.7rem;background:var(--blanco);border:1px solid var(--linea);border-radius:16px;padding:.75rem .9rem;align-items:start}
+.com .av{width:2.2rem;height:2.2rem;border-radius:50%;display:grid;place-items:center;font-size:.95rem;background:var(--amarillo-suave)}
+.com:nth-child(3n+2) .av{background:#E3F4E5}
+.com:nth-child(3n) .av{background:#FBE2D3}
+.com p{font-size:.9rem;line-height:1.5}
+.com small{display:flex;gap:.5rem;align-items:center;margin-top:.3rem;font-size:.72rem;color:var(--marron-tenue)}
+.com small b{color:var(--marron);font-weight:600}
+.com small .ig{margin-left:auto;display:inline-flex;align-items:center;gap:.25rem}
+.com.extra{display:none}
+.comentarios.abiertos .com.extra{display:grid}
+.ver-mas{margin-top:.8rem;background:none;border:0;font:inherit;font-weight:600;font-size:.88rem;color:var(--marron);border-bottom:2px solid var(--amarillo);cursor:pointer;padding:0}
+@media (min-width:700px){.comentarios{grid-template-columns:1fr 1fr}}
+@media (min-width:980px){.fam-grid{grid-template-columns:17rem 1fr;gap:3rem;align-items:start}.fam-vid{position:sticky;top:5.5rem}}
+
+/* ---------- 7 · cómo empezar ---------- */
+.pasos{display:grid;gap:.8rem;margin-top:2rem;counter-reset:p}
+.paso-c{display:grid;grid-template-columns:2.6rem 1fr;gap:.8rem;background:var(--blanco);border-radius:var(--radio);border:1px solid var(--linea);padding:1.1rem 1.2rem}
+.paso-c::before{counter-increment:p;content:counter(p);width:2.6rem;height:2.6rem;border-radius:50%;background:var(--naranja);color:#fff;font-weight:700;display:grid;place-items:center}
+.paso-c h3{font-size:1rem}
+.paso-c p{font-size:.9rem;color:var(--marron-suave);margin-top:.15rem}
+.paso-c.destacado{background:var(--verde-cta);color:#fff;border-color:transparent}
+.paso-c.destacado::before{background:var(--amarillo);color:var(--marron)}
+.paso-c.destacado p{color:rgba(255,255,255,.88)}
+@media (min-width:640px){.pasos{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1000px){.pasos{grid-template-columns:repeat(4,1fr)}}
+
+/* ---------- 8 · FAQ ---------- */
+.faq-wrap{max-width:44rem;margin:0 auto}
+.faq{border-bottom:1px solid var(--linea)}
+.faq:first-of-type{border-top:1px solid var(--linea)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:1rem;padding:1.05rem 0;font-weight:600}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--naranja);font-size:1.3rem;line-height:1}
+.faq[open] summary::after{content:"–"}
+.faq p{color:var(--marron-suave);font-size:.93rem;padding-bottom:1.1rem}
+.faq-list{margin-top:1.6rem}
+
+/* ---------- 9 · final ---------- */
+.final{text-align:center;background:var(--amarillo);padding:var(--seccion) var(--margen)}
+.final .h2{max-width:20ch;margin:0 auto}
+.final .lead{margin:1rem auto 0;color:var(--marron)}
+.final .cta-fila{justify-content:center}
+.final img{width:4.5rem;height:4.5rem;margin:0 auto 1rem}
+
+/* ---------- footer ---------- */
+.footer{background:var(--marron);color:var(--crema);padding:1.8rem var(--margen) 6.5rem;font-size:.82rem}
+.footer-inner{display:flex;flex-wrap:wrap;gap:.7rem 1.6rem;align-items:center;justify-content:space-between}
+.footer a{text-decoration:none;opacity:.9}
+.footer a:hover{opacity:1;text-decoration:underline}
+.footer .logo img{width:2.4rem;height:2.4rem}
+
+/* ---------- botón fijo ---------- */
+.barra-cta{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:.7rem var(--margen) calc(.7rem + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--crema) 94%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--linea);transform:translateY(110%);transition:transform .25s}
+.barra-cta.ver{transform:none}
+.barra-cta .btn{width:100%}
+.wa-float{display:none}
+@media (min-width:900px){
+  .barra-cta{display:none}
+  .wa-float{position:fixed;right:1.2rem;bottom:1.2rem;z-index:40;display:flex;align-items:center;gap:.5rem;border:0;border-radius:999px;background:var(--verde-cta);color:#fff;font:inherit;font-weight:600;font-size:.9rem;padding:.85rem 1.2rem;cursor:pointer;box-shadow:0 8px 24px rgba(46,139,69,.35)}
+  .wa-float svg{width:1.3rem;height:1.3rem;fill:#fff}
+  .footer{padding-bottom:2rem}
+}
+
+/* ---------- calificador ---------- */
+.cal{border:0;padding:0;width:min(100% - 1.5rem,30rem);max-height:calc(100dvh - 1.5rem);border-radius:var(--radio);background:var(--crema);color:var(--marron);box-shadow:0 20px 60px rgba(61,43,31,.35)}
+.cal::backdrop{background:rgba(61,43,31,.55)}
+.cal-inner{padding:1.5rem 1.4rem 1.4rem;position:relative}
+.cal-cerrar{position:absolute;right:.8rem;top:.8rem;width:2.2rem;height:2.2rem;border-radius:50%;border:0;background:var(--crema-2);color:var(--marron);font-size:1.2rem;cursor:pointer}
+.cal-barra{display:flex;gap:.35rem;margin:0 2.6rem 1.2rem 0}
+.cal-barra span{flex:1;height:5px;border-radius:9px;background:var(--linea)}
+.cal-barra span.on{background:var(--verde)}
+.cal h2{font-size:1.35rem;line-height:1.2;margin-bottom:.35rem}
+.cal .sub{font-size:.88rem;color:var(--marron-suave);margin-bottom:1.1rem}
+.campo{display:block;margin-bottom:1rem}
+.campo > span{display:block;font-size:.85rem;font-weight:600;margin-bottom:.4rem}
+.campo select,.campo input,.campo textarea{width:100%;font:inherit;font-size:1rem;padding:.75rem .9rem;border-radius:12px;border:1px solid var(--linea);background:#fff;color:var(--marron)}
+.campo textarea{min-height:4.5rem;resize:vertical}
+.campo select:focus,.campo input:focus,.campo textarea:focus{outline:2px solid var(--verde);outline-offset:1px}
+.chips{display:grid;gap:.45rem}
+.chips label{display:flex;align-items:center;gap:.6rem;padding:.7rem .85rem;border:1px solid var(--linea);border-radius:12px;background:#fff;font-size:.93rem;cursor:pointer}
+.chips input{accent-color:var(--verde-cta);width:1.05rem;height:1.05rem;margin:0}
+.chips label:has(input:checked){border-color:var(--verde-cta);background:#EEF8F0}
+.cal-acciones{display:flex;gap:.6rem;margin-top:1.2rem}
+.cal-acciones .btn{flex:1}
+.cal-error{color:#b3401a;font-size:.83rem;margin-top:.2rem;min-height:1.1em}
+.cal-priv{font-size:.72rem;color:var(--marron-tenue);margin-top:.8rem}
+.cal-final{text-align:center;padding:.5rem 0}
+.cal-final .icono{font-size:2.6rem;margin-bottom:.6rem}
+.cal-final p{color:var(--marron-suave);font-size:.95rem;margin-top:.6rem}
+.cal-final .btn{margin-top:1.3rem;width:100%}
+[hidden]{display:none!important}
+</style>
+</head>
+<body id="top">
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="#top" aria-label="El Jardín de Moni, inicio">
+      <img src="../img/logo.svg" width="44" height="44" alt="">
+      <span>El Jardín de Moni</span>
+    </a>
+    <nav class="nav-links" aria-label="Secciones">
+      <a href="#dia">El jardín</a>
+      <a href="#por-dentro">Conocelo</a>
+      <a href="#familias">Familias</a>
+      <a href="#faq">Preguntas</a>
+    </nav>
+    <a class="btn btn-verde" data-cal="nav" href="#contacto">Consultar</a>
+  </div>
+</header>
+
+<main>
+<!-- ============ 1 · HERO: texto + Moni ============ -->
+<section class="hero" id="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">Escuela infantil en Villa Urquiza · desde 2004</span>
+      <h1 class="h1">Un jardín donde tu hijo crece y vos te quedás <span class="resalte">tranquilo</span>.</h1>
+      <p class="lead">Para niños de 45 días a 4 años. Grupos reducidos, gabinete psicológico propio y una semana de adaptación sin cargo.</p>
+      <div class="cta-fila">
+        <a class="btn btn-verde" data-cal="hero" href="#contacto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg>Quiero conocer el jardín</a>
+        <small>4 preguntas y seguimos por WhatsApp.</small>
+      </div>
+      <div class="chips-hero"><span>📍 Miller 2348, Villa Urquiza</span><span>🕢 7:30 a 17:55</span><span>✨ Inscripciones abiertas todo el año</span></div>
+    </div>
+    <div class="hero-vid">
+      <div class="vid" data-auto>
+        <video src="../video/moni-salas-deambuladores.mp4" poster="../video/moni-salas-deambuladores.jpg" muted loop playsinline autoplay preload="metadata"></video>
+        <span class="etiqueta">Moni, directora</span>
+        <button class="sonido" type="button" aria-label="Activar sonido"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z"/></svg><span>Escuchar a Moni</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2 · BANDA ============ -->
+<div class="banda">
+  <div class="container stats">
+    <div class="stat"><b>2004</b><span>En Villa Urquiza desde</span></div>
+    <div class="stat"><b>45 días</b><span>Edad de ingreso</span></div>
+    <div class="stat"><b>7:30 a 17:55</b><span>Horario del jardín</span></div>
+    <div class="stat"><b>3 a 10½ hs</b><span>Jornada a tu medida</span></div>
+  </div>
+</div>
+
+<!-- ============ 3 · LO QUE MÁS NOS PREGUNTAN (con respuesta) ============ -->
+<section class="section" id="preocupa">
+  <div class="container">
+    <span class="eyebrow">Lo que más nos preguntan</span>
+    <h2 class="h2">Dejarlo por primera vez no es fácil. Por eso te respondemos todo.</h2>
+    <div class="qa">
+      <article>
+        <p class="q">¿Va a estar bien?</p>
+        <p class="a"><span>Con los bebés trabajamos en <b>grupos reducidos</b>, las seños se capacitan en <b>primeros auxilios y emergencias</b> y tenemos <b>gabinete psicológico</b> propio.</span></p>
+      </article>
+      <article>
+        <p class="q">¿Y si llora cuando lo dejo?</p>
+        <p class="a"><span>Es normal. La adaptación es <b>gradual y respeta sus tiempos</b>, con una <b>semana sin cargo</b> para que conozca el espacio y a sus seños.</span></p>
+      </article>
+      <article>
+        <p class="q">¿Puedo empezar a mitad de año?</p>
+        <p class="a"><span>Sí. <b>Las inscripciones están abiertas todo el año</b> y el ingreso se coordina cuando lo necesites.</span></p>
+      </article>
+    </div>
+    <div class="cta-fila">
+      <a class="btn btn-verde" data-cal="preguntas" href="#contacto">Consultar por mi hijo</a>
+      <small>Te respondemos por WhatsApp.</small>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4 · UN DÍA EN EL JARDÍN (loop + beneficios + etapas) ============ -->
+<section class="section bg-2" id="dia">
+  <div class="container dia-grid">
+    <div class="dia-vid">
+      <div class="vid" data-auto>
+        <video src="../video/anto-sabri-ninos-jugando.mp4" poster="../video/anto-sabri-ninos-jugando.jpg" muted loop playsinline autoplay preload="metadata"></video>
+        <span class="etiqueta">Una mañana en el jardín</span>
+        <button class="sonido" type="button" aria-label="Activar sonido"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z"/></svg><span>Sonido</span></button>
+      </div>
+    </div>
+    <div>
+      <span class="eyebrow">Un día en el jardín</span>
+      <h2 class="h2">Contención para los niños. Tranquilidad para vos.</h2>
+      <ul class="lista">
+        <li><span class="ic">👶</span><div><b>Grupos reducidos con los bebés</b><p>Siesta, parque, merienda y juego libre, a su ritmo.</p></div></li>
+        <li><span class="ic">💛</span><div><b>Gabinete psicológico propio</b><p>Julieta, licenciada en psicología, acompaña a los niños y a las familias.</p></div></li>
+        <li><span class="ic">📲</span><div><b>Siempre sabés cómo está</b><p>Nos comunicamos por la app <span class="cr">Cuaderno Rojo</span>, además de email y teléfono.</p></div></li>
+        <li><span class="ic">🎶</span><div><b>Música, juego y movimiento</b><p>Propuestas para explorar todos los días y un profe de Educación Física.</p></div></li>
+      </ul>
+      <div class="etapas">
+        <div class="etapa"><span class="tag">Bebés</span><h3>45 días a 1 año y medio</h3><p>Mimos, paciencia y sus primeros pasos acompañados.</p></div>
+        <div class="etapa grandes"><span class="tag">Más grandes</span><h3>2 a 4 años</h3><p>Juego con otros niños, rutinas y valores.</p></div>
+      </div>
+      <div class="cta-fila">
+        <a class="btn btn-verde" data-cal="dia" href="#contacto">Quiero conocer el jardín</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5 · POR DENTRO: recorrido + seños + fotos ============ -->
+<section class="section" id="por-dentro">
+  <div class="container">
+    <span class="eyebrow">Conocelo por dentro</span>
+    <h2 class="h2">Recorré el jardín y conocé a las seños.</h2>
+    <div class="porDentro">
+      <div class="videos">
+        <figure style="margin:0">
+          <div class="vid" data-click>
+            <video src="../video/recorrido.mp4" poster="../video/recorrido.jpg" playsinline preload="none"></video>
+            <button class="play" type="button" aria-label="Ver el recorrido"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
+            <span class="etiqueta">Recorrido</span>
+          </div>
+          <figcaption class="vid-cap"><b>El jardín por dentro.</b> Salas, patio y cada rincón.</figcaption>
+        </figure>
+        <figure style="margin:0">
+          <div class="vid" data-click>
+            <video src="../video/senos-majo-lula.mp4" poster="../video/senos-majo-lula.jpg" playsinline preload="none"></video>
+            <button class="play" type="button" aria-label="Ver a Majo y Lula"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
+            <span class="etiqueta">Sala Amarilla</span>
+          </div>
+          <figcaption class="vid-cap"><b>Majo y Lula,</b> las seños de los bebés.</figcaption>
+        </figure>
+      </div>
+      <div class="fotos">
+        <img src="../img/sala-lila.jpg" loading="lazy" alt="Sala Lila con alfombras de colores">
+        <img src="../img/escenario-fluor.jpg" loading="lazy" alt="Escenario lúdico flúor">
+        <img src="../img/propuesta-carton.jpg" loading="lazy" alt="Propuesta de juego con piezas de cartón">
+        <img src="../img/rincon-granja.jpg" loading="lazy" alt="Rincón de juego con vaca y tractor">
+      </div>
+    </div>
+    <a class="ig-link" href="https://www.instagram.com/eljardindemoni/" target="_blank" rel="noopener">Ver más en Instagram @eljardindemoni →</a>
+  </div>
+</section>
+
+<!-- ============ 6 · FAMILIAS: Almendra + comentarios [PEDIR PERMISO a cada familia] ============ -->
+<section class="section bg-amarillo" id="familias">
+  <div class="container">
+    <span class="eyebrow">Lo que dicen las familias</span>
+    <h2 class="h2">Hay familias que eligieron el jardín para todos sus hijos.</h2>
+    <p class="lead">Comentarios reales de nuestro Instagram.</p>
+    <div class="fam-grid" style="margin-top:2rem">
+      <figure class="fam-vid" style="margin:0">
+        <div class="vid" data-click>
+          <video src="../video/almendra-ex-alumna.mp4" poster="../video/almendra-ex-alumna.jpg" playsinline preload="none"></video>
+          <button class="play" type="button" aria-label="Ver el video de Almendra"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
+          <span class="etiqueta">Ex alumna</span>
+        </div>
+        <figcaption class="vid-cap"><b>Almendra creció en el jardín.</b> Hoy vuelve a recorrerlo.</figcaption>
+      </figure>
+      <div>
+        <div class="comentarios" id="comentarios">
+          <div class="com"><span class="av">💛</span><div><p>Un antes y un después para mi hijo. Entró un bebito y hoy va un nene con rutinas, valores, conocimiento.</p><small><b>Familia</b> · sala Amarilla</small></div></div>
+          <div class="com"><span class="av">🌱</span><div><p>Con nuestra nena tuvimos un tema de salud, y la respuesta del jardín fue impecable desde lo humano hasta lo técnico. Lo elegiríamos una y mil veces.</p><small><b>Familia</b> · del jardín</small></div></div>
+          <div class="com"><span class="av">🧡</span><div><p>La alegría y el abrazo que mi nena le da a sus seños cuando la dejamos en el jardín a la mañana lo define todo.</p><small><b>Familia</b> · del jardín</small></div></div>
+          <div class="com"><span class="av">💛</span><div><p>Mi hija entró bebé y salió una nena. Lloramos todos el último día.</p><small><b>Familia</b> · ex alumna</small></div></div>
+          <div class="com"><span class="av">🌱</span><div><p>Moni y las seños un amor. ¡Estamos 100% tranquilos cuando la gorda está ahí!</p><small><b>Familia</b> · del jardín</small></div></div>
+          <div class="com"><span class="av">🧡</span><div><p>Mi hijo Facu entró al jardín con 5 meses hace casi 12 años. Hoy con 13 años recuerda sus días en el jardín y lo feliz que era.</p><small><b>Familia</b> · ex alumno</small></div></div>
+          <div class="com"><span class="av">💛</span><div><p>Un jardín alegre donde siempre hay música, las seños tienen una sonrisa todo el tiempo. Lo tomó como un segundo hogar.</p><small><b>Familia</b> · desde sala Amarilla</small></div></div>
+          <div class="com"><span class="av">🌱</span><div><p>Un jardín de contención y amor para niños y padres. Mi hija transitó todas las salas desde bebé.</p><small><b>Familia</b> · todas las salas</small></div></div>
+          <div class="com extra"><span class="av">🧡</span><div><p>Un jardín que supo acompañar desde el día 1 no solo la necesidad de la familia sino también la del niño.</p><small><b>Familia</b> · del jardín</small></div></div>
+          <div class="com extra"><span class="av">💛</span><div><p>Sol creció en el jardín desde los 8 meses y hoy tiene 22 años. Aún recuerda con amor a Moni y a las seños.</p><small><b>Familia</b> · ex alumna</small></div></div>
+          <div class="com extra"><span class="av">🌱</span><div><p>Me emociona volver a ver cada rincón donde pasaron mis 3 hijos. Gracias por pertenecer a nuestras vidas.</p><small><b>Familia</b> · 3 hijos en el jardín</small></div></div>
+          <div class="com extra"><span class="av">🧡</span><div><p>Mi sobrino fue ahí desde bebé y mi familia tiene los mejores recuerdos. ¡Amamos el jardín de Moni!</p><small><b>Tía</b> · ex alumno</small></div></div>
+          <div class="com extra"><span class="av">💛</span><div><p>Mi nietita Juanita (8 meses) va ahí y son un amor.</p><small><b>Abuela</b> · sala de bebés</small></div></div>
+          <div class="com extra"><span class="av">🌱</span><div><p>Los mejores recuerdos. Gracias Lula y Majo, Cami fue muy muy feliz en el Jardín de Moni.</p><small><b>Familia</b> · ex alumna</small></div></div>
+          <div class="com extra"><span class="av">🧡</span><div><p>Son un gran equipo y jardín. Ciro es feliz con ustedes.</p><small><b>Familia</b> · del jardín</small></div></div>
+          <div class="com extra"><span class="av">💛</span><div><p>Gran lugar. Súper cálida Moni y todo el staff.</p><small><b>Familia</b> · del jardín</small></div></div>
+        </div>
+        <button class="ver-mas" type="button" id="ver-mas">Ver más comentarios (8)</button>
+        <div class="cta-fila">
+          <a class="btn btn-verde" data-cal="familias" href="#contacto">Quiero que mi hijo sea parte</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7 · CÓMO EMPEZAR ============ -->
+<section class="section" id="como">
+  <div class="container">
+    <span class="eyebrow">Cómo empezar</span>
+    <h2 class="h2">Es más simple de lo que parece.</h2>
+    <div class="pasos">
+      <div class="paso-c"><div><h3>Contanos de tu familia</h3><p>4 preguntas: edad, zona y horario. Te lleva un minuto.</p></div></div>
+      <div class="paso-c"><div><h3>Hablamos por WhatsApp</h3><p>Te contamos cómo trabajamos, te pasamos los valores y coordinamos una visita.</p></div></div>
+      <div class="paso-c"><div><h3>Vení a conocer el jardín</h3><p>Recorrés las salas, conocés a Moni y a las seños, y preguntás todo lo que quieras.</p></div></div>
+      <div class="paso-c destacado"><div><h3>Semana de adaptación sin cargo</h3><p>Si querés empezar, tu hijo conoce el espacio y a sus seños a su ritmo.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8 · FAQ ============ -->
+<section class="section bg-2" id="faq">
+  <div class="faq-wrap">
+    <span class="eyebrow">Preguntas frecuentes</span>
+    <h2 class="h2">Antes de que lo preguntes</h2>
+    <div class="faq-list">
+      <details class="faq" open><summary>¿Desde qué edad lo toman?</summary><p>Desde los 45 días hasta los 4 años, en salas separadas por edad.</p></details>
+      <details class="faq"><summary>¿Cuánto cuesta?</summary><p>Depende de las horas por día que necesites (de 3 a 10½). Completá las preguntas y te pasamos los valores por WhatsApp.</p></details>
+      <details class="faq"><summary>¿Qué horarios tienen?</summary><p>El jardín abre de 7:30 a 17:55. Elegís la franja de horas que necesitás, de 3 a 10½ por día.</p></details>
+      <details class="faq"><summary>¿Cómo me entero de cómo está durante el día?</summary><p>Nos comunicamos con las familias por la app Cuaderno Rojo, por email y por teléfono.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9 · CTA FINAL ============ -->
+<section class="final" id="contacto">
+  <img src="../img/logo.svg" width="72" height="72" alt="El Jardín de Moni">
+  <h2 class="h2">Contanos de tu familia y te mostramos cómo podemos acompañarlos.</h2>
+  <p class="lead">Coordinamos una visita para que conozcas el jardín en persona.</p>
+  <div class="cta-fila"><a class="btn btn-verde" data-cal="final" href="#contacto">Quiero conocer el jardín</a></div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <a class="logo" href="#top"><img src="../img/logo.svg" width="38" height="38" alt=""><span>El Jardín de Moni</span></a>
+    <a href="https://maps.google.com/?q=Miller+2348,+Villa+Urquiza,+CABA" target="_blank" rel="noopener">📍 Miller 2348, Villa Urquiza, CABA</a>
+    <a href="tel:+541145442420">Tel. 4544-2420</a>
+    <a href="https://www.instagram.com/eljardindemoni/" target="_blank" rel="noopener">@eljardindemoni</a>
+    <span>RIEA Nº 230 · <a href="../privacidad/">Privacidad</a></span>
+  </div>
+</footer>
+
+<!-- botón fijo: celular = barra abajo; compu = pastilla verde -->
+<div class="barra-cta" id="barra-cta"><a class="btn btn-verde" data-cal="barra" href="#contacto">Quiero conocer el jardín</a></div>
+<button class="wa-float" data-cal="flotante" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg>Consultar</button>
+
+<!-- ============ CALIFICADOR ============ -->
+<dialog class="cal" id="cal" aria-labelledby="cal-titulo">
+  <form class="cal-inner" id="cal-form" novalidate>
+    <button type="button" class="cal-cerrar" data-cerrar aria-label="Cerrar">×</button>
+    <div class="cal-barra" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
+
+    <fieldset class="paso" data-paso="1" style="border:0;padding:0;margin:0">
+      <h2 id="cal-titulo">Contanos de tu familia</h2>
+      <p class="sub">Así te pasamos la información que te sirve.</p>
+      <label class="campo"><span>¿Qué edad tiene tu hijo o hija?</span>
+        <select name="edad_nino" required>
+          <option value="">Elegí una opción</option>
+          <option value="por nacer">Todavía no nació / menos de 45 días</option>
+          <option value="45 días a 7 meses">45 días a 7 meses</option>
+          <option value="8 meses a 1 año">8 meses a 1 año</option>
+          <option value="1 a 2 años">1 a 2 años</option>
+          <option value="2 a 3 años">2 a 3 años</option>
+          <option value="3 a 4 años">3 a 4 años</option>        </select>
+      </label>
+      <div class="campo"><span>¿Dónde viven o trabajan?</span>
+        <div class="chips">
+          <label><input type="radio" name="zona" value="Villa Urquiza" required> Villa Urquiza</label>
+          <label><input type="radio" name="zona" value="barrio vecino"> Barrio vecino (Coghlan, Saavedra, Villa Pueyrredón, Belgrano, Villa Ortúzar, Parque Chas, Agronomía)</label>
+          <label><input type="radio" name="zona" value="otro barrio de CABA"> Otro barrio de CABA</label>
+          <label><input type="radio" name="zona" value="Provincia de Buenos Aires"> Provincia de Buenos Aires</label>
+        </div>
+      </div>
+      <p class="cal-error" aria-live="polite"></p>
+      <div class="cal-acciones"><button type="button" class="btn btn-verde" data-sig>Seguir</button></div>
+    </fieldset>
+
+    <fieldset class="paso" data-paso="2" hidden style="border:0;padding:0;margin:0">
+      <h2>Lo que necesitan</h2>
+      <p class="sub">La cuota depende de las horas por día.</p>
+      <div class="campo"><span>¿Cuántas horas por día lo necesitarías?</span>
+        <div class="chips">
+          <label><input type="radio" name="horario_necesario" value="3 a 5 horas" required> 3 a 5 horas</label>
+          <label><input type="radio" name="horario_necesario" value="6 a 8 horas"> 6 a 8 horas</label>
+          <label><input type="radio" name="horario_necesario" value="9 a 10½ horas"> 9 a 10½ horas</label>
+          <label><input type="radio" name="horario_necesario" value="fuera de 7:30 a 17:55"> Necesito antes de las 7:30 o después de las 17:55</label>
+        </div>
+      </div>
+      <label class="campo"><span>¿Cuándo empezaría?</span>
+        <select name="inicio" required>
+          <option value="">Elegí una opción</option>
+          <option value="lo antes posible">Lo antes posible</option>
+          <option value="en 1 a 3 meses">En 1 a 3 meses</option>
+          <option value="más adelante en el año">Más adelante en el año</option>
+          <option value="el año que viene">El año que viene</option>
+          <option value="solo averiguando">Solo estoy averiguando</option>
+        </select>
+      </label>
+      <p class="cal-error" aria-live="polite"></p>
+      <div class="cal-acciones"><button type="button" class="btn btn-borde" data-ant>Volver</button><button type="button" class="btn btn-verde" data-sig>Seguir</button></div>
+    </fieldset>
+
+    <fieldset class="paso" data-paso="3" hidden style="border:0;padding:0;margin:0">
+      <h2>Último paso</h2>
+      <p class="sub">Te abrimos WhatsApp con tu consulta ya escrita.</p>
+      <label class="campo"><span>Tu nombre</span><input name="nombre" autocomplete="given-name" required></label>
+      <label class="campo"><span>Tu WhatsApp</span><input name="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="11 1234 5678" required></label>
+      <label class="campo"><span>¿Querés contarnos algo? <small style="font-weight:400">(opcional)</small></span><textarea name="consulta"></textarea></label>
+      <p class="cal-error" aria-live="polite"></p>
+      <div class="cal-acciones"><button type="button" class="btn btn-borde" data-ant>Volver</button><button type="submit" class="btn btn-verde">Enviar y abrir WhatsApp</button></div>
+      <input type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+      <p class="cal-priv">Usamos tus datos solo para responder tu consulta. <a href="../privacidad/" target="_blank">Privacidad</a></p>
+    </fieldset>
+
+    <div class="cal-final" data-res="ok" hidden>
+      <div class="icono" aria-hidden="true">💛</div>
+      <h2>¡Listo, <span data-nombre></span>!</h2>
+      <p>Te abrimos WhatsApp con tu consulta ya escrita. Solo tenés que tocar enviar.</p>
+      <a class="btn btn-verde" id="cal-wa" href="#" target="_blank" rel="noopener">Abrir WhatsApp</a>
+      <p class="falta" id="cal-wa-falta" hidden>[FALTA: número de WhatsApp de consultas]</p>
+    </div>
+    <div class="cal-final" data-res="no" hidden>
+      <div class="icono" aria-hidden="true">🌱</div>
+      <h2>Gracias por escribirnos</h2>
+      <p data-motivo></p>
+      <button type="button" class="btn btn-borde" data-cerrar>Cerrar</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+/* =====================================================================
+   VIDEOS
+   ===================================================================== */
+// Autoplay muteado (hero y loop): el botón activa el sonido y arranca desde el principio.
+document.querySelectorAll('.vid[data-auto]').forEach(function(box){
+  var v = box.querySelector('video'), b = box.querySelector('.sonido'), t = b.querySelector('span'), txt = t.textContent;
+  b.addEventListener('click', function(){
+    if (v.muted) { v.muted = false; v.currentTime = 0; v.play(); t.textContent = 'Silenciar'; }
+    else { v.muted = true; t.textContent = txt; }
+  });
+});
+// Con play: no descarga nada hasta que tocan. Al reproducir uno, se pausan los demás con sonido.
+document.querySelectorAll('.vid[data-click]').forEach(function(box){
+  var v = box.querySelector('video'), p = box.querySelector('.play');
+  p.addEventListener('click', function(){ v.controls = true; p.hidden = true; v.play(); });
+});
+document.addEventListener('play', function(e){
+  document.querySelectorAll('video').forEach(function(o){
+    if (o !== e.target && !o.muted && !o.paused) o.pause();
+    if (o !== e.target && o.closest('[data-auto]') && !e.target.muted && !o.muted) { o.muted = true; }
+  });
+}, true);
+
+/* comentarios: ver más */
+var vm = document.getElementById('ver-mas');
+vm.addEventListener('click', function(){ document.getElementById('comentarios').classList.add('abiertos'); vm.hidden = true; });
+
+/* barra fija en celular: aparece después del hero */
+var barra = document.getElementById('barra-cta');
+new IntersectionObserver(function(e){ barra.classList.toggle('ver', !e[0].isIntersecting); }).observe(document.getElementById('hero'));
+
+/* =====================================================================
+   CONFIGURACIÓN DEL CALIFICADOR
+   ===================================================================== */
+var WA_NUMERO = '5491165363625'; /* WhatsApp Business del jardín (11 6536-3625), formato 549 + área + número, sin + ni espacios */
+var CORTA_EDAD = []; /* el jardín trabaja hasta 4 años: el formulario no ofrece edades mayores */
+var BEBES = ['por nacer','45 días a 7 meses','8 meses a 1 año','1 a 2 años']; /* [CONFIRMAR: ¿1 a 2 años va con bebés?] */
+var CORTA_ZONA = ['Provincia de Buenos Aires']; /* [CONFIRMAR con Moni] */
+var CORTA_HORARIO = ['fuera de 7:30 a 17:55'];
+var MENSAJES_NO = {
+  'edad fuera de rango': 'Recibimos niños de 45 días a 4 años, así que por ahora no tenemos sala para la edad de tu hijo o hija. Gracias por pensar en nosotros.',
+  'otra zona': 'El jardín queda en Miller 2348, Villa Urquiza. Para el día a día conviene que vivan o trabajen cerca. Si igual te queda cómodo, llamanos al 4544-2420.',
+  'horario fuera de rango': 'El jardín abre de 7:30 a 17:55, así que no podemos cubrir ese horario. Si tu necesidad cambia, escribinos cuando quieras.'
+};
+
+/* atribución (se guarda con el lead en la Fase 4) */
+var qs = new URLSearchParams(location.search);
+var ATRIB = {
+  utm_source: qs.get('utm_source') || '', utm_campaign: qs.get('utm_campaign') || '',
+  utm_adset: qs.get('utm_adset') || qs.get('utm_term') || '', utm_ad: qs.get('utm_ad') || qs.get('utm_content') || ''
+};
+function leerCookie(n){ var m = document.cookie.match('(^|;)\\s*' + n + '=([^;]*)'); return m ? decodeURIComponent(m[2]) : ''; }
+function nuevoId(){ return (window.crypto && crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2)); }
+/* Embudo propio del panel: cuenta pasos sin datos personales. */
+var EMBUDO = { CalificadorVisto: 'cal_visto', CalificadorIniciado: 'cal_iniciado', CalificadorCompleto: 'cal_completo', Contact: 'whatsapp' };
+function contar(e){
+  try {
+    var cuerpo = JSON.stringify({ e: e });
+    if (navigator.sendBeacon) navigator.sendBeacon(MEDICION.API + '/evento', new Blob([cuerpo], { type: 'text/plain' }));
+    else fetch(MEDICION.API + '/evento', { method: 'POST', body: cuerpo, keepalive: true });
+  } catch(err){}
+}
+/* Evento al píxel (navegador) + contador del embudo. Lead y Contact son estándar; el resto, personalizados. */
+var UNA_VEZ = { cal_visto: 1, cal_iniciado: 1 }; /* el embudo cuenta personas: abrir el formulario dos veces suma una */
+function evento(nombre, datos, eventId){
+  var paso = EMBUDO[nombre];
+  if (paso && !(UNA_VEZ[paso] && sessionStorage.getItem('jm_' + paso))) { if (UNA_VEZ[paso]) sessionStorage.setItem('jm_' + paso, '1'); contar(paso); }
+  if (!window.fbq) return;
+  try {
+    var tipo = (nombre === 'Lead' || nombre === 'Contact') ? 'track' : 'trackCustom';
+    if (eventId) fbq(tipo, nombre, datos || {}, { eventID: eventId }); else fbq(tipo, nombre, datos || {});
+  } catch(err){}
+}
+if (!sessionStorage.getItem('jm_visita')) { sessionStorage.setItem('jm_visita', '1'); contar('visita'); }
+
+/* =====================================================================
+   CALIFICADOR
+   ===================================================================== */
+var dlg = document.getElementById('cal'), form = document.getElementById('cal-form');
+var pasos = form.querySelectorAll('.paso'), barraCal = form.querySelectorAll('.cal-barra span');
+var paso = 1, origen = '', iniciado = false;
+
+function mostrarPaso(n){
+  paso = n;
+  pasos.forEach(function(p){ p.hidden = Number(p.dataset.paso) !== n; });
+  barraCal.forEach(function(b, i){ b.classList.toggle('on', i < n); });
+  form.querySelectorAll('[data-res]').forEach(function(r){ r.hidden = true; });
+  form.querySelector('.cal-barra').hidden = false;
+}
+function abrir(o){
+  origen = o || ''; iniciado = false; form.reset(); mostrarPaso(1);
+  document.querySelectorAll('video').forEach(function(v){ if (!v.muted) v.pause(); });
+  if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+  evento('CalificadorVisto', { content_name: origen });
+}
+function cerrar(){ if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
+
+document.querySelectorAll('[data-cal]').forEach(function(el){ el.addEventListener('click', function(e){ e.preventDefault(); abrir(el.dataset.cal); }); });
+form.querySelectorAll('[data-cerrar]').forEach(function(b){ b.addEventListener('click', cerrar); });
+dlg.addEventListener('click', function(e){ if (e.target === dlg) cerrar(); });
+form.addEventListener('change', function(){ if (!iniciado) { iniciado = true; evento('CalificadorIniciado', { content_name: origen }); } });
+
+function valor(n){ var el = form.elements[n]; return el ? (el.value || '').trim() : ''; }
+function validar(n){
+  var p = form.querySelector('[data-paso="' + n + '"]'), err = p.querySelector('.cal-error'), msg = '';
+  if (n === 1) { if (!valor('edad_nino')) msg = 'Elegí la edad.'; else if (!valor('zona')) msg = 'Elegí dónde viven o trabajan.'; }
+  if (n === 2) { if (!valor('horario_necesario')) msg = 'Elegí cuántas horas.'; else if (!valor('inicio')) msg = 'Elegí cuándo empezaría.'; }
+  if (n === 3) { if (!valor('nombre')) msg = 'Escribí tu nombre.'; else if (valor('telefono').replace(/\D/g, '').length < 8) msg = 'Revisá tu número de WhatsApp.'; }
+  err.textContent = msg; return !msg;
+}
+form.querySelectorAll('[data-sig]').forEach(function(b){ b.addEventListener('click', function(){ if (validar(paso)) mostrarPaso(paso + 1); }); });
+form.querySelectorAll('[data-ant]').forEach(function(b){ b.addEventListener('click', function(){ mostrarPaso(paso - 1); }); });
+
+function calcularMotivo(){
+  if (CORTA_EDAD.indexOf(valor('edad_nino')) > -1) return 'edad fuera de rango';
+  if (CORTA_ZONA.indexOf(valor('zona')) > -1) return 'otra zona';
+  if (CORTA_HORARIO.indexOf(valor('horario_necesario')) > -1) return 'horario fuera de rango';
+  if (valor('inicio') === 'solo averiguando' || valor('edad_nino') === 'por nacer') return 'solo averiguando';
+  return 'calificado';
+}
+
+form.addEventListener('submit', function(e){
+  e.preventDefault();
+  if (!validar(3)) return;
+  var motivo = calcularMotivo();
+  var lead = {
+    nombre: valor('nombre'), telefono: valor('telefono'), edad_nino: valor('edad_nino'),
+    segmento: BEBES.indexOf(valor('edad_nino')) > -1 ? 'bebes' : 'grandes',
+    zona: valor('zona'), horario_necesario: valor('horario_necesario'), inicio: valor('inicio'),
+    consulta: valor('consulta'), motivo: motivo, cta: origen,
+    utm_source: ATRIB.utm_source, utm_campaign: ATRIB.utm_campaign, utm_adset: ATRIB.utm_adset, utm_ad: ATRIB.utm_ad,
+    fbp: leerCookie('_fbp'), fbc: leerCookie('_fbc') || (qs.get('fbclid') ? 'fb.1.' + Date.now() + '.' + qs.get('fbclid') : ''),
+    event_id: nuevoId(), fuente: 'landing', status: 'nuevo', creado: new Date().toISOString()
+  };
+  /* Guardar en la base del panel (y CAPI desde el servidor). No se espera la respuesta: si falla, la persona igual sigue al WhatsApp. */
+  try {
+    fetch(MEDICION.API + '/lead', {
+      method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify(Object.assign({ url: location.href, web: valor('web') }, lead))
+    }).catch(function(){});
+  } catch(err){}
+  evento('CalificadorCompleto', { motivo: motivo, segmento: lead.segmento, content_name: origen });
+
+  form.querySelector('.cal-barra').hidden = true;
+  pasos.forEach(function(p){ p.hidden = true; });
+
+  var corta = MENSAJES_NO[motivo];
+  if (corta) {
+    form.querySelector('[data-res="no"] [data-motivo]').textContent = corta;
+    form.querySelector('[data-res="no"]').hidden = false;
+    return;
+  }
+  evento('Lead', { content_name: origen, segmento: lead.segmento }, lead.event_id);
+  var texto = 'Hola, soy ' + lead.nombre + '. Quiero información del Jardín de Moni para mi hijo/a de ' + lead.edad_nino +
+    '. Vivo o trabajo en ' + lead.zona + '. Necesitaría ' + lead.horario_necesario + ' y empezaría ' + lead.inicio + '.' +
+    (lead.consulta ? ' ' + lead.consulta : '');
+  var ok = form.querySelector('[data-res="ok"]');
+  ok.querySelector('[data-nombre]').textContent = lead.nombre;
+  var a = document.getElementById('cal-wa');
+  ok.hidden = false;
+  if (WA_NUMERO) {
+    a.hidden = false;
+    a.href = 'https://wa.me/' + WA_NUMERO + '?text=' + encodeURIComponent(texto);
+    var contactado = false;
+    var contacto = function(){ if (!contactado) { contactado = true; evento('Contact', { content_name: origen }); } };
+    a.onclick = contacto;
+    contacto(); /* tocaron "Enviar y abrir WhatsApp": cuenta una sola vez aunque después usen el botón */
+    window.open(a.href, '_blank', 'noopener');
+  } else {
+    a.hidden = true;
+    document.getElementById('cal-wa-falta').hidden = false;
+    console.log('[WhatsApp pendiente] Mensaje que se enviaría:', texto);
+  }
+});
+</script>
+</body>
+</html>
