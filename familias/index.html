@@ -528,6 +528,21 @@ ul{margin:0;padding:0;list-style:none}
           <label><input type="radio" name="zona" value="Provincia de Buenos Aires"> Provincia de Buenos Aires</label>
         </div>
       </div>
+      <label class="campo" id="campo-barrio" hidden><span>¿En qué barrio?</span>
+        <input name="barrio" list="barrios" autocomplete="off" placeholder="Escribí el barrio">
+      </label>
+      <datalist id="barrios">
+        <option value="Coghlan"><option value="Saavedra"><option value="Villa Pueyrredón"><option value="Belgrano"><option value="Villa Ortúzar">
+        <option value="Parque Chas"><option value="Agronomía"><option value="Núñez"><option value="Colegiales"><option value="Chacarita">
+        <option value="Villa Devoto"><option value="Villa del Parque"><option value="Paternal"><option value="Villa Crespo"><option value="Palermo">
+        <option value="Caballito"><option value="Almagro"><option value="Recoleta"><option value="Flores"><option value="Villa Santa Rita">
+        <option value="Villa General Mitre"><option value="Monte Castro"><option value="Villa Real"><option value="Versalles"><option value="Villa Luro">
+        <option value="Floresta"><option value="Vélez Sarsfield"><option value="Liniers"><option value="Mataderos"><option value="Parque Avellaneda">
+        <option value="Boedo"><option value="Balvanera"><option value="San Cristóbal"><option value="Retiro"><option value="San Nicolás">
+        <option value="Monserrat"><option value="San Telmo"><option value="Constitución"><option value="Barracas"><option value="La Boca">
+        <option value="Parque Patricios"><option value="Nueva Pompeya"><option value="Puerto Madero"><option value="Parque Chacabuco"><option value="Villa Lugano">
+        <option value="Villa Soldati"><option value="Villa Riachuelo"><option value="Villa Urquiza">
+      </datalist>
       <p class="cal-error" aria-live="polite"></p>
       <div class="cal-acciones"><button type="button" class="btn btn-verde" data-sig>Seguir</button></div>
     </fieldset>
@@ -625,6 +640,14 @@ var CORTA_EDAD = []; /* el jardín trabaja hasta 4 años: el formulario no ofrec
 var BEBES = ['por nacer','45 días a 7 meses','8 meses a 1 año','1 a 2 años']; /* [CONFIRMAR: ¿1 a 2 años va con bebés?] */
 var CORTA_ZONA = ['Provincia de Buenos Aires']; /* [CONFIRMAR con Moni] */
 var CORTA_HORARIO = ['fuera de 7:30 a 17:55'];
+var PIDE_BARRIO = ['barrio vecino', 'otro barrio de CABA']; /* en estas opciones se pregunta el barrio exacto */
+document.querySelectorAll('input[name="zona"]').forEach(function(r){
+  r.addEventListener('change', function(){
+    var ver = PIDE_BARRIO.indexOf(r.value) > -1, campo = document.getElementById('campo-barrio');
+    campo.hidden = !ver;
+    if (ver) campo.querySelector('input').focus(); else campo.querySelector('input').value = '';
+  });
+});
 var MENSAJES_NO = {
   'edad fuera de rango': 'Recibimos niños de 45 días a 4 años, así que por ahora no tenemos sala para la edad de tu hijo o hija. Gracias por pensar en nosotros.',
   'otra zona': 'El jardín queda en Miller 2348, Villa Urquiza. Para el día a día conviene que vivan o trabajen cerca. Si igual te queda cómodo, llamanos al 4544-2420.',
@@ -691,7 +714,7 @@ form.addEventListener('change', function(){ if (!iniciado) { iniciado = true; ev
 function valor(n){ var el = form.elements[n]; return el ? (el.value || '').trim() : ''; }
 function validar(n){
   var p = form.querySelector('[data-paso="' + n + '"]'), err = p.querySelector('.cal-error'), msg = '';
-  if (n === 1) { if (!valor('edad_nino')) msg = 'Elegí la edad.'; else if (!valor('zona')) msg = 'Elegí dónde viven o trabajan.'; }
+  if (n === 1) { if (!valor('edad_nino')) msg = 'Elegí la edad.'; else if (!valor('zona')) msg = 'Elegí dónde viven o trabajan.'; else if (PIDE_BARRIO.indexOf(valor('zona')) > -1 && !valor('barrio')) msg = 'Contanos en qué barrio.'; }
   if (n === 2) { if (!valor('horario_necesario')) msg = 'Elegí cuántas horas.'; else if (!valor('inicio')) msg = 'Elegí cuándo empezaría.'; }
   if (n === 3) { if (!valor('nombre')) msg = 'Escribí tu nombre.'; else if (valor('telefono').replace(/\D/g, '').length < 8) msg = 'Revisá tu número de WhatsApp.'; }
   err.textContent = msg; return !msg;
@@ -714,7 +737,7 @@ form.addEventListener('submit', function(e){
   var lead = {
     nombre: valor('nombre'), telefono: valor('telefono'), edad_nino: valor('edad_nino'),
     segmento: BEBES.indexOf(valor('edad_nino')) > -1 ? 'bebes' : 'grandes',
-    zona: valor('zona'), horario_necesario: valor('horario_necesario'), inicio: valor('inicio'),
+    zona: valor('zona'), barrio: PIDE_BARRIO.indexOf(valor('zona')) > -1 ? valor('barrio') : (valor('zona') === 'Villa Urquiza' ? 'Villa Urquiza' : ''), horario_necesario: valor('horario_necesario'), inicio: valor('inicio'),
     consulta: valor('consulta'), motivo: motivo, cta: origen,
     utm_source: ATRIB.utm_source, utm_campaign: ATRIB.utm_campaign, utm_adset: ATRIB.utm_adset, utm_ad: ATRIB.utm_ad,
     fbp: leerCookie('_fbp'), fbc: leerCookie('_fbc') || (qs.get('fbclid') ? 'fb.1.' + Date.now() + '.' + qs.get('fbclid') : ''),
@@ -740,7 +763,7 @@ form.addEventListener('submit', function(e){
   }
   evento('Lead', { content_name: origen, segmento: lead.segmento }, lead.event_id);
   var texto = 'Hola, soy ' + lead.nombre + '. Quiero información del Jardín de Moni para mi hijo/a de ' + lead.edad_nino +
-    '. Vivo o trabajo en ' + lead.zona + '. Necesitaría ' + lead.horario_necesario + ' y empezaría ' + lead.inicio + '.' +
+    '. Vivo o trabajo en ' + (lead.barrio || lead.zona) + '. Necesitaría ' + lead.horario_necesario + ' y empezaría ' + lead.inicio + '.' +
     (lead.consulta ? ' ' + lead.consulta : '');
   var ok = form.querySelector('[data-res="ok"]');
   ok.querySelector('[data-nombre]').textContent = lead.nombre;
@@ -748,12 +771,18 @@ form.addEventListener('submit', function(e){
   ok.hidden = false;
   if (WA_NUMERO) {
     a.hidden = false;
-    a.href = 'https://wa.me/' + WA_NUMERO + '?text=' + encodeURIComponent(texto);
+    /* Celular: abre la app de WhatsApp en la misma pestaña (sin pestaña en blanco; al volver, la landing sigue ahí).
+       Compu: abre WhatsApp Web en una pestaña nueva, que es una página que se usa (no queda en blanco). */
+    var celular = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+    var msg = encodeURIComponent(texto);
+    if (celular) { a.href = 'https://wa.me/' + WA_NUMERO + '?text=' + msg; a.removeAttribute('target'); }
+    else { a.href = 'https://web.whatsapp.com/send?phone=' + WA_NUMERO + '&text=' + msg; a.target = '_blank'; }
     var contactado = false;
     var contacto = function(){ if (!contactado) { contactado = true; evento('Contact', { content_name: origen }); } };
     a.onclick = contacto;
     contacto(); /* tocaron "Enviar y abrir WhatsApp": cuenta una sola vez aunque después usen el botón */
-    window.open(a.href, '_blank', 'noopener');
+    if (celular) setTimeout(function(){ location.href = a.href; }, 700); /* deja salir los eventos del píxel antes de ir a la app */
+    else window.open(a.href, '_blank', 'noopener');
   } else {
     a.hidden = true;
     document.getElementById('cal-wa-falta').hidden = false;
