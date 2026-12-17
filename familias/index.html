@@ -569,7 +569,6 @@ ul{margin:0;padding:0;list-style:none}
           <label><input type="radio" name="horario_necesario" value="3 a 5 horas" required> 3 a 5 horas</label>
           <label><input type="radio" name="horario_necesario" value="6 a 8 horas"> 6 a 8 horas</label>
           <label><input type="radio" name="horario_necesario" value="9 a 10½ horas"> 9 a 10½ horas</label>
-          <label><input type="radio" name="horario_necesario" value="fuera de 7:30 a 17:55"> Necesito antes de las 7:30 o después de las 17:55</label>
         </div>
       </div>
       <label class="campo"><span>¿Cuándo empezaría?</span>
@@ -685,7 +684,7 @@ fechaInput.addEventListener('input', mostrarEdad);
 fechaInput.addEventListener('change', mostrarEdad);
 var BEBES = ['por nacer','45 días a 7 meses','8 meses a 1 año','1 a 2 años']; /* [CONFIRMAR: ¿1 a 2 años va con bebés?] */
 var CORTA_ZONA = ['Provincia de Buenos Aires']; /* [CONFIRMAR con Moni] */
-var CORTA_HORARIO = ['fuera de 7:30 a 17:55'];
+var CORTA_HORARIO = []; /* opción "fuera de 7:30 a 17:55" sacada el 17/12 [CONFIRMAR con Moni horario extendido] */
 /* Barrio exacto: vecino → se elige de una lista; otro barrio de CABA → se escribe. */
 var CAMPO_BARRIO = { 'barrio vecino': 'barrio_vecino', 'otro barrio de CABA': 'barrio_otro' };
 function barrioElegido(){ var c = CAMPO_BARRIO[valor('zona')]; return c ? valor(c) : (valor('zona') === 'Villa Urquiza' ? 'Villa Urquiza' : ''); }
